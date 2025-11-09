@@ -1,0 +1,30 @@
+-- SQLite schema
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS content;
+DROP TABLE IF EXISTS data;
+
+CREATE TABLE users (
+  UserID TEXT PRIMARY KEY,
+  PasswordKeyHash TEXT NOT NULL,
+  ContentID TEXT NOT NULL,
+  FullName TEXT,
+  Role TEXT,
+  Block TEXT
+);
+
+CREATE TABLE content (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ContentID TEXT NOT NULL,
+  Date TEXT NOT NULL, -- YYYY-MM-DD
+  Title TEXT,
+  Body TEXT
+);
+
+CREATE TABLE data (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  Timestamp TEXT NOT NULL, -- ISO
+  Date TEXT NOT NULL,
+  UserID TEXT NOT NULL,
+  ContentID TEXT,
+  UserInput TEXT
+);
